@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cik3mbqpv2ysw"
-path="res://.godot/imported/wooden_wheel_optimized_Image_1.png-e678fc93b5bdf9166b9d47a6a3d9cac0.ctex"
+path.s3tc="res://.godot/imported/wooden_wheel_optimized_Image_1.png-e678fc93b5bdf9166b9d47a6a3d9cac0.s3tc.ctex"
+path.etc2="res://.godot/imported/wooden_wheel_optimized_Image_1.png-e678fc93b5bdf9166b9d47a6a3d9cac0.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3fc24f1d4db0862cacf5f2dcadaf071d"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://models/structure/props/wooden_wheel_optimized_Image_1.png"
-dest_files=["res://.godot/imported/wooden_wheel_optimized_Image_1.png-e678fc93b5bdf9166b9d47a6a3d9cac0.ctex"]
+dest_files=["res://.godot/imported/wooden_wheel_optimized_Image_1.png-e678fc93b5bdf9166b9d47a6a3d9cac0.s3tc.ctex", "res://.godot/imported/wooden_wheel_optimized_Image_1.png-e678fc93b5bdf9166b9d47a6a3d9cac0.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

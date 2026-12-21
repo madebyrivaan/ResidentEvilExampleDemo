@@ -196,9 +196,10 @@ sprint={
 [rendering]
 
 textures/vram_compression/import_etc2_astc=true
+lights_and_shadows/directional_shadow/size=2048
 environment/ssil/quality=1
 anti_aliasing/quality/use_taa=true
-occlusion_culling/use_occlusion_culling=true
+lights_and_shadows/positional_shadow/atlas_size=512
 
 [shader_globals]
 

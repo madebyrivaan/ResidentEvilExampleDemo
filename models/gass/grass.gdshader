@@ -2,20 +2,18 @@ shader_type spatial;
 render_mode cull_disabled, depth_draw_opaque;
 
 uniform vec3 color : source_color = vec3(0.075, 0.10, 0.035);
-uniform vec3 mid_color : source_color = vec3(0.19, 0.25, 0.085);
-uniform vec3 color2 : source_color = vec3(0.36, 0.37, 0.14);
+uniform vec3 mid_color : source_color = vec3(0.108, 0.1501, 0.0395);
+uniform vec3 color2 : source_color = vec3(0.3144, 0.3214, 0.1185);
 uniform vec3 dry_tint : source_color = vec3(0.42, 0.37, 0.16);
-uniform sampler2D noise : source_color, filter_linear_mipmap, repeat_enable;
-uniform float noise_scale = 18.0;
 uniform float root_ao : hint_range(0.0, 1.0) = 0.58;
 uniform float normal_up_blend : hint_range(0.0, 1.0) = 0.85;
 uniform float backlight_strength : hint_range(0.0, 1.0) = 0.38;
 
-uniform float wind_strength = 0.14;
-uniform float wind_speed = 1.45;
-uniform float wind_scale = 0.16;
+uniform float wind_strength = 0.11;
+uniform float wind_speed = 1.2;
+uniform float wind_scale = 0.1;
 
-uniform float fade_start = 24.0;
+uniform float fade_start = 9.0;
 uniform float fade_end = 36.0;
 
 uniform vec3 player_pos = vec3(0.0, -9999.0, 0.0);
@@ -28,45 +26,51 @@ varying float v_rand;
 varying float v_tip_x;
 
 void vertex() {
-	// UV.y == 1.0 at root, 0.0 at tip
-	v_height = clamp(1.0 - UV.y, 0.0, 1.0);
-	v_tip_x = UV.x - 0.5;
-	float bend = v_height * v_height;
-
 	vec3 clump_world = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
-
-	// Cheap deterministic per-clump variation
-	v_rand = fract(sin(dot(clump_world.xz, vec2(12.9898, 78.233))) * 43758.5453);
-
-	// Sample color patch noise once per vertex instead of per pixel
-	v_noise = textureLod(noise, clump_world.xz / max(noise_scale, 0.001), 0.0).r;
-
-	// Smooth distance shrink before chunk visibility_range_end culls it
 	float dist = distance(CAMERA_POSITION_WORLD.xz, clump_world.xz);
-	float dist_fade = 1.0 - smoothstep(fade_start, fade_end, dist);
-	VERTEX *= dist_fade;
 
-	// Layered rolling wind gust + fine blade flutter (roots stay planted)
-	float phase = clump_world.x * wind_scale + clump_world.z * wind_scale * 0.65;
-	float gust = sin(TIME * wind_speed + phase) * 0.65 + sin(TIME * (wind_speed * 0.47) + phase * 0.55) * 0.35;
-	float flutter = sin(TIME * (wind_speed * 2.4) + clump_world.z * 1.1 - clump_world.x * 0.7) * 0.25;
-	vec3 world_offset = vec3(gust + flutter, 0.0, gust * 0.45 - flutter * 0.3) * (wind_strength * bend * dist_fade);
+	// Skip all wind, push, and inverse-matrix math once faded out past fade_end
+	if (dist >= fade_end) {
+		VERTEX = vec3(0.0);
+		v_height = 0.0;
+		v_noise = 0.0;
+		v_rand = 0.5;
+		v_tip_x = 0.0;
+	} else {
+		// UV.y == 1.0 at root, 0.0 at tip
+		v_height = clamp(1.0 - UV.y, 0.0, 1.0);
+		v_tip_x = UV.x - 0.5;
 
-	// Slightly droop blade tip when pushed by strong gusts
-	world_offset.y -= abs(gust) * wind_strength * 0.18 * bend * dist_fade;
+		// Pre-baked per-clump noise & random variation (zero vertex texture fetches)
+		v_noise = INSTANCE_CUSTOM.r;
+		v_rand = INSTANCE_CUSTOM.g;
 
-	// Push blades gently away from the player
-	vec2 to_clump = clump_world.xz - player_pos.xz;
-	float player_dist = length(to_clump);
-	float dy = abs(clump_world.y - player_pos.y);
-	if (player_dist < player_push_radius && player_dist > 0.001 && dy < 1.8) {
-		float push = 1.0 - player_dist / player_push_radius;
-		push = push * push * player_push_strength * bend;
-		world_offset.xz += (to_clump / player_dist) * push;
-		world_offset.y -= push * 0.38;
+		float bend = v_height * v_height;
+		float dist_fade = 1.0 - smoothstep(fade_start, fade_end, dist);
+		VERTEX *= dist_fade;
+
+		// Layered rolling wind gust + fine blade flutter (roots stay planted)
+		float phase = clump_world.x * wind_scale + clump_world.z * wind_scale * 0.65;
+		float gust = sin(TIME * wind_speed + phase) * 0.65 + sin(TIME * (wind_speed * 0.47) + phase * 0.55) * 0.35;
+		float flutter = sin(TIME * (wind_speed * 2.4) + clump_world.z * 1.1 - clump_world.x * 0.7) * 0.25;
+		vec3 world_offset = vec3(gust + flutter, 0.0, gust * 0.45 - flutter * 0.3) * (wind_strength * bend * dist_fade);
+
+		// Slightly droop blade tip when pushed by strong gusts
+		world_offset.y -= abs(gust) * wind_strength * 0.18 * bend * dist_fade;
+
+		// Push blades gently away from the player
+		vec2 to_clump = clump_world.xz - player_pos.xz;
+		float player_dist = length(to_clump);
+		float dy = abs(clump_world.y - player_pos.y);
+		if (player_dist < player_push_radius && player_dist > 0.001 && dy < 1.8) {
+			float push = 1.0 - player_dist / player_push_radius;
+			push = push * push * player_push_strength * bend;
+			world_offset.xz += (to_clump / player_dist) * push;
+			world_offset.y -= push * 0.38;
+		}
+
+		VERTEX += (inverse(mat3(MODEL_MATRIX)) * world_offset);
 	}
-
-	VERTEX += (inverse(mat3(MODEL_MATRIX)) * world_offset);
 }
 
 void fragment() {

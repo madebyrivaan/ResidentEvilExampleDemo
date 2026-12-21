@@ -1,13 +1,53 @@
 [gd_scene format=3 uid="uid://b52vowrm487f1"]
 
-[ext_resource type="PackedScene" uid="uid://brqa6oskt3j20" path="res://models/animals/animated_deer.glb" id="1_2ak4g"]
+[ext_resource type="PackedScene" uid="uid://c2dfctkj64ph2" path="res://models/animals/deer.glb" id="1_2ak4g"]
 
-[node name="Node3D" type="Node3D" unique_id=1755747738]
+[node name="deer" type="Node3D" unique_id=1755747738]
 
-[node name="Sketchfab_Scene" parent="." unique_id=872740687 instance=ExtResource("1_2ak4g")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27711272, 0, 1.0530968)
+[node name="deer" parent="." unique_id=722875552 instance=ExtResource("1_2ak4g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16946173, 0, 1.5590681)
 
-[node name="AnimationPlayer" parent="Sketchfab_Scene" index="1" unique_id=761466402]
-autoplay = &"GltfAnimation 0"
+[node name="Skeleton3D" parent="deer/purebind_armature" parent_id_path=PackedInt32Array(722875552, 18687287) index="0" unique_id=1363651089]
+bones/0/position = Vector3(-0.78095305, -0.07433389, -1.0348724)
+bones/0/rotation = Quaternion(-0.72121036, 0.04200089, -0.01761291, 0.6912173)
+bones/1/rotation = Quaternion(0.0019979468, -0.019568225, 0.018868204, 0.9996285)
+bones/4/rotation = Quaternion(0.03293342, -0.011992446, 0.008180232, 0.9993521)
+bones/5/rotation = Quaternion(0.0049953773, 0.00402219, -0.0016642151, 0.99997807)
+bones/6/rotation = Quaternion(0.007801249, -0.006834734, 0.01438649, 0.9998427)
+bones/7/rotation = Quaternion(0.009076366, -0.004589042, 0.020077772, 0.9997467)
+bones/8/rotation = Quaternion(-0.0045481133, -0.011499183, 0.0107682375, 0.9998656)
+bones/9/rotation = Quaternion(-0.023942936, -0.011102801, -0.02416245, 0.9993596)
+bones/10/rotation = Quaternion(-0.00076062407, 0.0008507016, -0.00033027978, 0.9999993)
+bones/11/rotation = Quaternion(0.00076062756, -0.00085070403, 0.00033028022, 0.9999993)
+bones/12/rotation = Quaternion(0.0007128077, -0.0007900314, -2.5747217e-05, 0.99999946)
+bones/13/rotation = Quaternion(-0.000712805, 0.0007900285, 2.5745849e-05, 0.99999946)
+bones/15/rotation = Quaternion(-0.010916896, 0.048148904, -0.058068495, 0.99709105)
+bones/16/rotation = Quaternion(0.028190963, -0.02586543, -0.117727175, 0.9923088)
+bones/17/rotation = Quaternion(-0.0089741275, -0.0026880275, 0.047784436, 0.99881375)
+bones/18/rotation = Quaternion(-0.010207504, -0.01518413, 0.055481058, 0.99829215)
+bones/19/rotation = Quaternion(-0.004735204, -0.007692423, 0.027295267, 0.99958664)
+bones/20/rotation = Quaternion(-0.00042104727, -0.00026315346, 0.0020335186, 0.9999978)
+bones/21/rotation = Quaternion(-0.0018879636, -0.0040431945, -0.029068183, 0.9995675)
+bones/22/rotation = Quaternion(-0.037194014, 0.015797732, -0.034392726, 0.9985911)
+bones/23/rotation = Quaternion(-0.028909646, 0.007738267, 0.1463507, 0.98877996)
+bones/24/rotation = Quaternion(0.02683727, -0.017315218, -0.049675506, 0.9982546)
+bones/25/rotation = Quaternion(0.024310784, -0.010298137, -0.05946293, 0.9978813)
+bones/26/rotation = Quaternion(-0.0025804858, -0.0011468597, -0.004090317, 0.99998766)
+bones/27/rotation = Quaternion(0.01377569, 0.008120229, -0.028459294, 0.9994671)
+bones/28/rotation = Quaternion(-0.009796466, 0.0136301955, -0.1208378, 0.99253035)
+bones/29/rotation = Quaternion(0.0057572345, -0.022864584, 0.08912536, 0.9957413)
+bones/30/rotation = Quaternion(0.008206239, -0.013222632, 0.042908598, 0.9989578)
+bones/31/rotation = Quaternion(0.00014222691, -2.5896195e-08, -0.014314343, 0.99989754)
+bones/32/rotation = Quaternion(0.013828921, 0.012037302, 0.16359219, 0.9863577)
+bones/33/rotation = Quaternion(0.0637214, -0.02318295, -0.19056807, 0.97932935)
+bones/34/rotation = Quaternion(-0.04669295, 0.013198165, 0.13519587, 0.98963004)
+bones/35/rotation = Quaternion(-0.030856483, -0.032079797, -0.048634086, 0.9978244)
+bones/36/rotation = Quaternion(0.01525133, 0.005607348, 0.006877094, 0.9998443)
+bones/37/rotation = Quaternion(0.09773457, 0.039759036, -0.42821452, 0.8974963)
+bones/38/rotation = Quaternion(0.0099534495, -0.019536233, -0.031921126, 0.9992499)
+bones/39/rotation = Quaternion(0.008784502, -0.017241847, -0.02817229, 0.99941576)
 
-[editable path="Sketchfab_Scene"]
+[node name="AnimationPlayer" parent="deer" index="2" unique_id=1687076698]
+autoplay = &"dog_dog_squat"
+
+[editable path="deer"]

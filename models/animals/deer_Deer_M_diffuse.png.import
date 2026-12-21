@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjl2m5rt46ahb"
-path.s3tc="res://.godot/imported/animated_deer_0.png-d2710c1d4c87e38df6fa75629f4daa2a.s3tc.ctex"
-path.etc2="res://.godot/imported/animated_deer_0.png-d2710c1d4c87e38df6fa75629f4daa2a.etc2.ctex"
+uid="uid://7gg4vpwr2ytb"
+path.s3tc="res://.godot/imported/deer_Deer_M_diffuse.png-640f445ec870bc9d139b6e9b93b55f88.s3tc.ctex"
+path.etc2="res://.godot/imported/deer_Deer_M_diffuse.png-640f445ec870bc9d139b6e9b93b55f88.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "a447552698f7fc6b89aa72ea64d957b3"
+"md5": "cec2f6b6e764a33b5e13a8c32e427a6f"
 }
 
 [deps]
 
-source_file="res://models/animals/animated_deer_0.png"
-dest_files=["res://.godot/imported/animated_deer_0.png-d2710c1d4c87e38df6fa75629f4daa2a.s3tc.ctex", "res://.godot/imported/animated_deer_0.png-d2710c1d4c87e38df6fa75629f4daa2a.etc2.ctex"]
+source_file="res://models/animals/deer_Deer_M_diffuse.png"
+dest_files=["res://.godot/imported/deer_Deer_M_diffuse.png-640f445ec870bc9d139b6e9b93b55f88.s3tc.ctex", "res://.godot/imported/deer_Deer_M_diffuse.png-640f445ec870bc9d139b6e9b93b55f88.etc2.ctex"]
 
 [params]
 
