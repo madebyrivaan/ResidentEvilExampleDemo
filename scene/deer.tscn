@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b52vowrm487f1"]
+
+[ext_resource type="PackedScene" uid="uid://brqa6oskt3j20" path="res://models/animals/animated_deer.glb" id="1_2ak4g"]
+
+[node name="Node3D" type="Node3D" unique_id=1755747738]
+
+[node name="Sketchfab_Scene" parent="." unique_id=872740687 instance=ExtResource("1_2ak4g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27711272, 0, 1.0530968)
+
+[node name="AnimationPlayer" parent="Sketchfab_Scene" index="1" unique_id=761466402]
+autoplay = &"GltfAnimation 0"
+
+[editable path="Sketchfab_Scene"]
