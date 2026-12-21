@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dsqg73a04wbg5"]
+
+[ext_resource type="PackedScene" uid="uid://ckcs4a4w0qknb" path="res://models/structure/props/ladder_optimized.glb" id="1_0gpbx"]
+
+[node name="Node3D" type="Node3D" unique_id=551724329]
+
+[node name="ladder_optimized" parent="." unique_id=2062577933 instance=ExtResource("1_0gpbx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.7857685, 0, -7.7890067)

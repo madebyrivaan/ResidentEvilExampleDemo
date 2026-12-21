@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bhklj7dara5k2"]
+
+[ext_resource type="PackedScene" uid="uid://cenochx8gvpjj" path="res://models/structure/props/oil_barrels_optimized.glb" id="1_3icpv"]
+
+[node name="Node3D" type="Node3D" unique_id=1511899891]
+
+[node name="oil_barrels_optimized" parent="." unique_id=1587910805 instance=ExtResource("1_3icpv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.041129947, 0, 0.5289993)
+
+[node name="barrel_oil_barrel_oil_0" parent="oil_barrels_optimized" index="0" unique_id=237735429]
+cast_shadow = 0
+lod_bias = 0.5
+
+[editable path="oil_barrels_optimized"]

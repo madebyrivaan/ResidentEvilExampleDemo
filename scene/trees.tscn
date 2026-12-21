@@ -1,0 +1,63 @@
+[gd_scene format=4 uid="uid://dp2wutmcibipg"]
+
+[ext_resource type="Texture2D" uid="uid://dskupphyp4cqb" path="res://models/trees/lodbillboard_summer_trees_pack_0.png" id="1_a8bxk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k5xe8"]
+resource_name = "Pine"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_a8bxk")
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_03rr2"]
+_surfaces = [{
+"aabb": AABB(-5.889788, -6.0008445, 0.0063734055, 11.870461, 11.8578, 23.175808),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"name": "Pine",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("Y4f//wEAAACRewAA//8AAJF7AAABAAAAY4f/////AAAAAI2BAAAAAP//jYEZ6QAA//+NgQAAAAAAAI2BGekAAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_10fm3"]
+resource_name = "Sketchfab_Scene_PineBillboard_Pine_0"
+_surfaces = [{
+"aabb": AABB(-5.889788, -6.0008445, 0.0063734055, 11.870461, 11.8578, 23.175808),
+"attribute_data": PackedByteArray("AAAAAP///////wAAAAD//wAAAAD///////8AAAAA//8="),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"material": SubResource("StandardMaterial3D_k5xe8"),
+"name": "Pine",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("Y4f//wEAkimRewAA//+SKZF7AAABAJIpY4f/////kikAAI2BAAD/P///jYEZ6f8///+NgQAA/z8AAI2BGen/P6JWUKuiVlCrolZQq6JWUKsAAP9/AAD/fwAA/38AAP9/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_03rr2")
+
+[node name="trees" type="Node3D" unique_id=726759322]
+
+[node name="Sketchfab_Scene" type="Node3D" parent="." unique_id=1009210117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18109334, 0, 0.8844328)
+
+[node name="Sketchfab_model" type="Node3D" parent="Sketchfab_Scene" unique_id=1694109304]
+transform = Transform3D(1, 0, 0, 0, 2.220446e-16, 1, 0, -1, 2.220446e-16, 0, 0, 0)
+
+[node name="775c3cf9f8eb4ecfaa04931ecb6f5328_fbx" type="Node3D" parent="Sketchfab_Scene/Sketchfab_model" unique_id=1479766540]
+transform = Transform3D(0.01, 0, 0, 0, 0, -0.01, 0, 0.01, 0, 0, 0, 0)
+
+[node name="RootNode" type="Node3D" parent="Sketchfab_Scene/Sketchfab_model/775c3cf9f8eb4ecfaa04931ecb6f5328_fbx" unique_id=165614802]
+
+[node name="PineBillboard" type="Node3D" parent="Sketchfab_Scene/Sketchfab_model/775c3cf9f8eb4ecfaa04931ecb6f5328_fbx/RootNode" unique_id=476053445]
+transform = Transform3D(100, 0, 0, 0, -1.6292068e-05, 100, 0, -100, -1.6292068e-05, -70.588394, 0, 1155.6512)
+
+[node name="PineBillboard_Pine_0" type="MeshInstance3D" parent="Sketchfab_Scene/Sketchfab_model/775c3cf9f8eb4ecfaa04931ecb6f5328_fbx/RootNode/PineBillboard" unique_id=545289822]
+cast_shadow = 0
+lod_bias = 0.3
+mesh = SubResource("ArrayMesh_10fm3")

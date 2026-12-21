@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ij80d042rj1e"]
+
+[ext_resource type="PackedScene" uid="uid://cuc14wowaytpl" path="res://models/structure/props/hay.glb" id="1_xqg2n"]
+
+[node name="Node3D" type="Node3D" unique_id=332909004]
+
+[node name="Sketchfab_Scene" parent="." unique_id=1239682852 instance=ExtResource("1_xqg2n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7188767, 0, -0.4185593)
+
+[node name="defaultMaterial" parent="Sketchfab_Scene/Sketchfab_model/Collada visual scene group/O6_Hay" parent_id_path=PackedInt32Array(1239682852, 1012074723) index="0" unique_id=96647136]
+lod_bias = 0.5
+
+[editable path="Sketchfab_Scene"]

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c3n3ijykby10a"]
+
+[ext_resource type="PackedScene" uid="uid://bxak5mjisk5" path="res://models/structure/props/old_oil_tank_optimized.glb" id="1_sn6p1"]
+
+[node name="Node3D" type="Node3D" unique_id=198191183]
+
+[node name="old_oil_tank_optimized" parent="." unique_id=399944703 instance=ExtResource("1_sn6p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78242064, 0, -1.072587)
+
+[node name="Material3_003" parent="old_oil_tank_optimized" index="0" unique_id=236360885]
+cast_shadow = 0
+lod_bias = 0.5
+
+[editable path="old_oil_tank_optimized"]

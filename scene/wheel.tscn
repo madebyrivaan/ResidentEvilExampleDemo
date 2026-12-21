@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c5j5eacvr5fgb"]
+
+[ext_resource type="PackedScene" uid="uid://7qsx4fe0g4ce" path="res://models/structure/props/wooden_wheel_optimized.glb" id="1_jvtuh"]
+
+[node name="Node3D" type="Node3D" unique_id=286757407]
+
+[node name="wooden_wheel_optimized" parent="." unique_id=1280135152 instance=ExtResource("1_jvtuh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7853968, 4.7683716e-07, 5.869977)
+
+[node name="wooden_wheel_wooden_wheel_material_0" parent="wooden_wheel_optimized" index="0" unique_id=1848056526]
+cast_shadow = 0
+lod_bias = 0.5
+
+[editable path="wooden_wheel_optimized"]

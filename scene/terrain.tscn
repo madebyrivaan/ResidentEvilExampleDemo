@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dxa1lw5ynl5s0"]
+
+[ext_resource type="Shader" uid="uid://bvofiqhcsho34" path="res://scene/terrain.gdshader" id="1_f5x5y"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_f5x5y"]
+frequency = 0.005
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xkh51"]
+noise = SubResource("FastNoiseLite_f5x5y")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wxd6p"]
+render_priority = 0
+shader = ExtResource("1_f5x5y")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_xkh51")
+shader_parameter/hill_height = 56.746002695435
+shader_parameter/flat_radius = 40.0
+shader_parameter/hill_start_radius = 150.0
+shader_parameter/ground_color = Color(0.17254902, 0.2, 0.14509805, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wxd6p"]
+size = Vector2(150, 150)
+subdivide_width = 64
+subdivide_depth = 64
+
+[node name="terrain" type="Node3D" unique_id=941038445]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=381184960]
+material_override = SubResource("ShaderMaterial_wxd6p")
+cast_shadow = 0
+lod_bias = 0.5
+mesh = SubResource("PlaneMesh_wxd6p")
