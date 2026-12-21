@@ -1,11 +1,20 @@
 [gd_scene format=3 uid="uid://b52vowrm487f1"]
 
 [ext_resource type="PackedScene" uid="uid://c2dfctkj64ph2" path="res://models/animals/deer.glb" id="1_2ak4g"]
+[ext_resource type="Script" uid="uid://bnm05gaevobpa" path="res://scripts/deer_ai.gd" id="2_ai"]
 
-[node name="deer" type="Node3D" unique_id=1755747738]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_deer"]
+height = 1.9750245
+
+[node name="deer" type="CharacterBody3D" unique_id=1755747738]
+script = ExtResource("2_ai")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1755747739]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.5, -0.3393664)
+shape = SubResource("CapsuleShape3D_deer")
 
 [node name="deer" parent="." unique_id=722875552 instance=ExtResource("1_2ak4g")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16946173, 0, 1.5590681)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
 
 [node name="Skeleton3D" parent="deer/purebind_armature" parent_id_path=PackedInt32Array(722875552, 18687287) index="0" unique_id=1363651089]
 bones/0/position = Vector3(-0.78095305, -0.07433389, -1.0348724)

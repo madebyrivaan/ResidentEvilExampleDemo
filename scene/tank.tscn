@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bxak5mjisk5" path="res://models/structure/props/old_oil_tank_optimized.glb" id="1_sn6p1"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_sn6p1"]
+size = Vector3(6.9128876, 2.018036, 7.320801)
+
 [node name="Node3D" type="Node3D" unique_id=198191183]
 
 [node name="old_oil_tank_optimized" parent="." unique_id=399944703 instance=ExtResource("1_sn6p1")]
@@ -10,5 +13,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78242064, 0, -1.072587)
 [node name="Material3_003" parent="old_oil_tank_optimized" index="0" unique_id=236360885]
 cast_shadow = 0
 lod_bias = 0.5
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=643602836]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1087372997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0005722046, 1.0089569, -1.2990723)
+shape = SubResource("BoxShape3D_sn6p1")
 
 [editable path="old_oil_tank_optimized"]
